@@ -1,0 +1,103 @@
+/* ============================================================
+   FORMS - Form nhập liệu
+   ============================================================ */
+
+.form-control {
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border-light);
+    padding: var(--spacing-3) var(--spacing-4);
+    transition: all 0.3s;
+    width: 100%;
+    background: var(--bg-white);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-light);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background: var(--bg-light);
+    cursor: not-allowed;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-1);
+}
+
+.form-text {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.form-select {
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border-light);
+    padding: var(--spacing-3) var(--spacing-4);
+    width: 100%;
+    background: var(--bg-white);
+}
+
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    outline: none;
+}
+
+.input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.input-group .input-group-text {
+    background: var(--bg-light);
+    border: 2px solid var(--border-light);
+    border-right: none;
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.input-group .form-control {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.input-group .form-control:focus {
+    border-color: var(--primary);
+}
+
+/* Validation */
+.is-valid {
+    border-color: #38a169;
+}
+
+.is-valid:focus {
+    border-color: #38a169;
+    box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2);
+}
+
+.is-invalid {
+    border-color: #e53e3e;
+}
+
+.is-invalid:focus {
+    border-color: #e53e3e;
+    box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+}
+
+.valid-feedback {
+    color: #38a169;
+    font-size: var(--font-size-sm);
+}
+
+.invalid-feedback {
+    color: #e53e3e;
+    font-size: var(--font-size-sm);
+}

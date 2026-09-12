@@ -1,0 +1,72 @@
+/* ============================================================
+   VARIABLES - Biến toàn cục
+   ============================================================ */
+
+:root {
+    /* Màu chính */
+    --primary: #667eea;
+    --primary-dark: #5a6fd6;
+    --primary-light: #7a8ff0;
+    --secondary: #764ba2;
+    --secondary-dark: #6a4192;
+    
+    /* Gradient */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-success: linear-gradient(135deg, #48bb78, #38a169);
+    --gradient-danger: linear-gradient(135deg, #fc8181, #e53e3e);
+    --gradient-warning: linear-gradient(135deg, #f6ad55, #dd6b20);
+    --gradient-info: linear-gradient(135deg, #63b3ed, #4299e1);
+    
+    /* Màu nền */
+    --bg-body: #f0f2f5;
+    --bg-white: #ffffff;
+    --bg-light: #f7fafc;
+    --bg-dark: #2d3748;
+    
+    /* Màu chữ */
+    --text-primary: #2d3748;
+    --text-secondary: #718096;
+    --text-light: #a0aec0;
+    --text-white: #ffffff;
+    
+    /* Màu border */
+    --border-light: #e2e8f0;
+    --border-medium: #cbd5e0;
+    --border-dark: #a0aec0;
+    
+    /* Shadow */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 15px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+    
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 50px;
+    
+    /* Font */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+    --font-size-4xl: 3.5rem;
+    
+    /* Spacing */
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+}

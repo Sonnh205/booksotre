@@ -1,0 +1,89 @@
+/* ============================================================
+   TABLES - Bảng dữ liệu
+   ============================================================ */
+
+.table-container {
+    background: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    box-shadow: var(--shadow-md);
+    overflow-x: auto;
+}
+
+.table {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.table thead th {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    font-weight: 600;
+    padding: var(--spacing-4);
+    border: none;
+    white-space: nowrap;
+}
+
+.table thead th:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.table thead th:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.table tbody td {
+    padding: var(--spacing-3) var(--spacing-4);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.table tbody tr {
+    transition: background 0.2s;
+}
+
+.table tbody tr:hover {
+    background: var(--bg-light);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Table Striped */
+.table-striped tbody tr:nth-child(odd) {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.table-striped tbody tr:nth-child(odd):hover {
+    background: var(--bg-light);
+}
+
+/* Table Hover */
+.table-hover tbody tr:hover {
+    background: var(--bg-light);
+    cursor: pointer;
+}
+
+/* Table Border */
+.table-bordered {
+    border: 1px solid var(--border-light);
+}
+
+.table-bordered thead th,
+.table-bordered tbody td {
+    border: 1px solid var(--border-light);
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .table-container {
+        padding: var(--spacing-3);
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: var(--spacing-2);
+        font-size: var(--font-size-sm);
+    }
+}

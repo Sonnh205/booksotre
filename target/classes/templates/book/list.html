@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book List - Bookstore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/fragments :: header}"></div>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">
+            <i class="fas fa-book"></i> Book Management
+        </h2>
+        <a sec:authorize="hasAnyRole('ADMIN', 'STAFF')" href="/books/create" class="btn btn-success">
+            <i class="fas fa-plus-circle"></i> Add New Book
+        </a>
+    </div>
+
+    <!-- Search -->
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="keyword" class="form-control" 
+                   placeholder="Search books..." th:value="${keyword}">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+            </button>
+            <a href="/books" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Clear
+            </a>
+        </div>
+    </form>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number" th:text="${#lists.size(books)}">0</div>
+                <div class="stat-label">Total Books</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number" th:text="${#lists.size(books.?[stockQuantity > 0])}">0</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-number" th:text="${#lists.size(books.?[stockQuantity > 0 && stockQuantity <= 10])}">0</div>
+                <div class="stat-label">Low Stock</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <div class="stat-number" th:text="${#lists.size(books.?[stockQuantity == 0])}">0</div>
+                <div class="stat-label">Out of Stock</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.id}">1</td>
+                    <td>
+                        <strong th:text="${book.title}">Title</strong>
+                    </td>
+                    <td th:text="${book.author}">Author</td>
+                    <td class="text-primary fw-bold" th:text="${'$' + book.price}">$0.00</td>
+                    <td th:text="${book.stockQuantity}">0</td>
+                                                <td>
+                                                        <span class="badge"
+                                                            th:classappend="${book.stockQuantity > 10 ? 'bg-success' : (book.stockQuantity > 0 ? 'bg-warning' : 'bg-danger')}"
+                                                            th:text="${book.stockQuantity > 10 ? 'Available' : (book.stockQuantity > 0 ? 'Low Stock' : 'Out of Stock')}">
+                        </span>
+                    </td>
+                    <td sec:authorize="hasAnyRole('ADMIN', 'STAFF')">
+                        <a th:href="@{/books/edit/{id}(id=${book.id})}" 
+                           class="btn btn-warning btn-sm" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form th:action="@{/books/delete/{id}(id=${book.id})}" method="post" class="d-inline" onsubmit="return confirm('Are you sure?')">
+                            <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(books)}">
+                    <td colspan="7" class="text-center py-4">
+                        <i class="fas fa-inbox fa-3x d-block text-muted mb-2"></i>
+                        <span class="text-muted">No books found</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{layout/fragments :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

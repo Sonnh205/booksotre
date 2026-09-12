@@ -1,0 +1,81 @@
+/* ============================================================
+   AUTH - Login và Register
+   ============================================================ */
+
+.auth-card {
+    max-width: 440px;
+    margin: 2rem auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    background: var(--bg-white);
+}
+
+.auth-card .card-header {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    text-align: center;
+}
+
+.auth-card .card-header h4 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.auth-card .card-header i {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-2);
+}
+
+.auth-card .card-body {
+    padding: var(--spacing-8);
+}
+
+.auth-card .form-control {
+    padding: var(--spacing-3) var(--spacing-4);
+}
+
+.auth-card .btn {
+    padding: var(--spacing-3);
+    font-weight: 600;
+}
+
+.auth-card .auth-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-card .auth-link:hover {
+    text-decoration: underline;
+}
+
+.auth-card .divider {
+    display: flex;
+    align-items: center;
+    margin: var(--spacing-4) 0;
+}
+
+.auth-card .divider::before,
+.auth-card .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.auth-card .divider span {
+    padding: 0 var(--spacing-4);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Login page background */
+.auth-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4);
+}

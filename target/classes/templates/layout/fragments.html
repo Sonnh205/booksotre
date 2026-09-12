@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg site-navbar">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="fas fa-book-open"></i><span>Bookstore</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNavigation" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="siteNavigation">
+                <ul class="navbar-nav me-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}"><i class="fas fa-house"></i> Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/books}"><i class="fas fa-book"></i> Sách</a></li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/orders}"><i class="fas fa-receipt"></i> Đơn hàng</a></li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/borrow}"><i class="fas fa-book-reader"></i> Mượn sách</a></li>
+                    <li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/admin/dashboard}"><i class="fas fa-chart-pie"></i> Quản trị</a></li>
+                    <li class="nav-item" sec:authorize="hasRole('STAFF')"><a class="nav-link" th:href="@{/staff/dashboard}"><i class="fas fa-clipboard-check"></i> Nhân viên</a></li>
+                </ul>
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/auth/login}"><i class="fas fa-right-to-bracket"></i> Đăng nhập</a></li>
+                    <li class="nav-item" sec:authorize="isAnonymous()"><a class="btn btn-light btn-sm nav-register" th:href="@{/auth/register}">Đăng ký</a></li>
+                    <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/cart}"><i class="fas fa-cart-shopping"></i> Giỏ hàng</a></li>
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fas fa-user-circle"></i> <span sec:authentication="name">Tài khoản</span></a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" th:href="@{/user/profile}"><i class="fas fa-user"></i> Hồ sơ</a></li>
+                            <li sec:authorize="hasRole('ADMIN')"><a class="dropdown-item" th:href="@{/admin/users}"><i class="fas fa-users"></i> Người dùng</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><form th:action="@{/logout}" method="post"><button class="dropdown-item" type="submit"><i class="fas fa-right-from-bracket"></i> Đăng xuất</button></form></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <a class="footer-brand" th:href="@{/}"><i class="fas fa-book-open"></i> Bookstore</a>
+                <p class="footer-copy">Một góc nhỏ để tìm cuốn sách tiếp theo của bạn.</p>
+                <div class="footer-socials"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
+            </div>
+            <div class="col-6 col-lg-2"><h6>Khám phá</h6><a th:href="@{/}">Trang chủ</a><a th:href="@{/books}">Tất cả sách</a><a th:href="@{/about}">Giới thiệu</a></div>
+            <div class="col-6 col-lg-2"><h6>Hỗ trợ</h6><a th:href="@{/contact}">Liên hệ</a><a th:href="@{/auth/register}">Tạo tài khoản</a><a th:href="@{/auth/login}">Đăng nhập</a></div>
+            <div class="col-lg-3"><h6>Liên hệ</h6><p><i class="fas fa-location-dot"></i> Hà Nội, Việt Nam</p><p><i class="fas fa-envelope"></i> contact@bookstore.com</p><p><i class="fas fa-phone"></i> 0123 456 789</p></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Bookstore Management</span><span>Đọc nhiều hơn, sống nhiều hơn.</span></div>
+    </div>
+</footer>
+</body>
+</html>

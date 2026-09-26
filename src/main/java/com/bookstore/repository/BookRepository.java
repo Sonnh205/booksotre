@@ -21,4 +21,5 @@ public interface BookRepository extends JpaRepository<Book, Long> {
     
     @Query("SELECT b FROM Book b WHERE b.borrowQuantity > 0")
     List<Book> findAvailableForBorrow();
+
 }

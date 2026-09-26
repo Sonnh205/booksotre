@@ -7,6 +7,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
@@ -33,21 +34,43 @@ public class CartController {
     }
 
     @PostMapping("/add")
-    public String addToCart(@RequestParam Long bookId, 
-                            @RequestParam(defaultValue = "1") int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be greater than zero");
+    public String addToCart(@RequestParam Long bookId,
+                            @RequestParam(defaultValue = "1") int quantity,
+                            RedirectAttributes redirectAttributes) {
+        try {
+            User user = getCurrentUser();
+            cartService.addToCart(user, bookId, quantity);
+            redirectAttributes.addFlashAttribute("successMessage", "Đã thêm sách vào giỏ hàng.");
+        } catch (RuntimeException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
-        User user = getCurrentUser();
-        cartService.addToCart(user, bookId, quantity);
         return "redirect:/cart";
+    }
+
+    @PostMapping("/buy-now")
+    public String buyNow(@RequestParam Long bookId,
+                         @RequestParam(defaultValue = "1") int quantity,
+                         RedirectAttributes redirectAttributes) {
+        try {
+            User user = getCurrentUser();
+            cartService.addToCart(user, bookId, quantity);
+            return "redirect:/orders/checkout";
+        } catch (RuntimeException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+            return "redirect:/books/" + bookId;
+        }
     }
 
     @PostMapping("/update")
     public String updateCartItem(@RequestParam Long cartItemId, 
-                                 @RequestParam int quantity) {
-        User user = getCurrentUser();
-        cartService.updateCartItemQuantity(user, cartItemId, quantity);
+                                 @RequestParam int quantity,
+                                 RedirectAttributes redirectAttributes) {
+        try {
+            User user = getCurrentUser();
+            cartService.updateCartItemQuantity(user, cartItemId, quantity);
+        } catch (RuntimeException ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
+        }
         return "redirect:/cart";
     }
 

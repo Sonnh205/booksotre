@@ -3,33 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Borrowed books - Bookstore</title>
+    <title>Sách đang mượn - Nhà sách</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div th:replace="~{layout/fragments :: header}"></div>
 <main class="container py-4">
-    <h1>Borrowed books</h1>
+    <h1><i class="fas fa-book-reader"></i> Sách đang mượn</h1>
     <div class="table-responsive">
         <table class="table">
-            <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Sách</th><th>Ngày mượn</th><th>Hạn trả</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
             <tbody>
             <tr th:each="borrow : ${borrows}">
-                <td th:text="${borrow.book.title}">Book</td>
+                <td th:text="${borrow.book.title}">Sách</td>
                 <td th:text="${borrow.borrowDate}">Date</td>
                 <td th:text="${borrow.dueDate}">Date</td>
                 <td th:text="${borrow.status}">BORROWED</td>
                 <td>
-                    <a th:if="${borrow.status == 'BORROWED' or borrow.status == 'EXTENDED'}" class="btn btn-sm btn-outline-success" th:href="@{/borrow/return/{id}(id=${borrow.id})}">Return</a>
-                    <a th:if="${borrow.status == 'BORROWED'}" class="btn btn-sm btn-outline-primary" th:href="@{/borrow/extend/{id}(id=${borrow.id})}">Extend</a>
+                    <a th:if="${borrow.status == 'BORROWED' or borrow.status == 'EXTENDED'}" class="btn btn-sm btn-outline-success" th:href="@{/borrow/return/{id}(id=${borrow.id})}"><i class="fas fa-rotate-left"></i> Trả sách</a>
+                    <a th:if="${borrow.status == 'BORROWED'}" class="btn btn-sm btn-outline-primary" th:href="@{/borrow/extend/{id}(id=${borrow.id})}"><i class="fas fa-calendar-plus"></i> Gia hạn</a>
                 </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(borrows)}"><td colspan="5" class="text-center">No borrowed books.</td></tr>
+            <tr th:if="${#lists.isEmpty(borrows)}"><td colspan="5" class="text-center">Chưa có sách đang mượn.</td></tr>
             </tbody>
         </table>
     </div>
-    <a class="btn btn-link" th:href="@{/}">Back home</a>
+    <a class="btn btn-link" th:href="@{/}"><i class="fas fa-arrow-left"></i> Về trang chủ</a>
 </main>
 <div th:replace="~{layout/fragments :: footer}"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

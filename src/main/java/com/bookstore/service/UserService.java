@@ -90,4 +90,12 @@ public class UserService {
     public long countUsers() {
         return userRepository.count();
     }
+
+    public long countByRole(String role) {
+        return userRepository.countByRole(role);
+    }
+
+    public long countCreatedAfter(LocalDateTime date) {
+        return userRepository.countByCreatedAtAfter(date);
+    }
 }

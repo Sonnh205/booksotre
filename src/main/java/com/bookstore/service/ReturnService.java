@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @Transactional
@@ -25,7 +26,7 @@ public class ReturnService {
         this.bookService = bookService;
     }
 
-    public ReturnHistory processReturn(String orderNumber, String reason, String processedBy) {
+    public ReturnHistory requestReturn(String orderNumber, String reason) {
         Order order = orderService.findByOrderNumber(orderNumber);
 
         // Check if order can be returned
@@ -39,25 +40,45 @@ public class ReturnService {
             throw new RuntimeException("Return period has expired (15 days)");
         }
 
-        // Create return history
+        List<ReturnHistory> existingRequests = returnHistoryRepository.findByOrderId(order.getId());
+        if (!existingRequests.isEmpty()) {
+            throw new RuntimeException("A return request already exists for this order");
+        }
+
         ReturnHistory returnHistory = new ReturnHistory();
         returnHistory.setOrder(order);
         returnHistory.setReason(reason);
+        returnHistory.setReturnStatus("PROCESSING");
+
+        return returnHistoryRepository.save(returnHistory);
+    }
+
+    public ReturnHistory approveReturn(Long returnId, String processedBy) {
+        ReturnHistory returnHistory = returnHistoryRepository.findById(returnId)
+                .orElseThrow(() -> new RuntimeException("Return request not found"));
+        if (!"PROCESSING".equals(returnHistory.getReturnStatus())) {
+            throw new RuntimeException("This return request has already been processed");
+        }
+
+        Order order = returnHistory.getOrder();
+        if (!"DELIVERED".equals(order.getStatus()) && !"CONFIRMED".equals(order.getStatus())) {
+            throw new RuntimeException("Only delivered or confirmed orders can be returned");
+        }
+
         returnHistory.setReturnStatus("APPROVED");
         returnHistory.setRefundAmount(calculateRefundAmount(order));
         returnHistory.setProcessedBy(processedBy);
-        returnHistory.setReturnDate(LocalDateTime.now());
-
-        // Update order status
-        order.setStatus("RETURNED");
         orderService.updateOrderStatus(order.getId(), "RETURNED");
 
-        // ✅ SỬA: Dùng restoreStock thay vì updateStock
         for (OrderItem item : order.getItems()) {
             bookService.restoreStock(item.getBook().getId(), item.getQuantity());
         }
 
         return returnHistoryRepository.save(returnHistory);
+    }
+
+    public ReturnHistory findByOrderId(Long orderId) {
+        return returnHistoryRepository.findByOrderId(orderId).stream().findFirst().orElse(null);
     }
 
     private BigDecimal calculateRefundAmount(Order order) {

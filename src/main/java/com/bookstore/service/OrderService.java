@@ -63,7 +63,6 @@ public class OrderService {
         }
 
         Order savedOrder = orderRepository.save(order);
-        
         // Clear cart
         cartService.clearCart(user);
         

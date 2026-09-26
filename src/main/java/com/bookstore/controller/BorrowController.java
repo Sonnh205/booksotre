@@ -37,7 +37,7 @@ public class BorrowController {
     }
 
     @GetMapping("/add/{bookId}")
-    public String borrowBook(@PathVariable Long bookId, 
+    public String borrowBook(@PathVariable Long bookId,
                             @RequestParam(defaultValue = "14") int days) {
         User user = getCurrentUser();
         borrowService.borrowBook(user, bookId, days);

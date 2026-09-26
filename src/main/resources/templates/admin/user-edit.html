@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Edit user - Bookstore</title>
+    <title>Chỉnh sửa người dùng - Nhà sách</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div th:replace="~{layout/fragments :: header}"></div>
 <main class="container py-4" style="max-width: 720px">
-    <h1>Edit user</h1>
+    <h1><i class="fas fa-user-pen"></i> Chỉnh sửa người dùng</h1>
     <form th:action="@{/admin/users/update/{id}(id=${user.id})}" method="post">
-        <div class="mb-3"><label class="form-label">Username</label><input class="form-control" th:value="${user.username}" disabled></div>
-        <div class="mb-3"><label class="form-label" for="fullName">Full name</label><input id="fullName" name="fullName" class="form-control" th:value="${user.fullName}"></div>
+        <div class="mb-3"><label class="form-label">Tên đăng nhập</label><input class="form-control" th:value="${user.username}" disabled></div>
+        <div class="mb-3"><label class="form-label" for="fullName">Họ và tên</label><input id="fullName" name="fullName" class="form-control" th:value="${user.fullName}"></div>
         <div class="mb-3"><label class="form-label" for="email">Email</label><input id="email" name="email" type="email" class="form-control" required th:value="${user.email}"></div>
-        <div class="mb-3"><label class="form-label" for="phone">Phone</label><input id="phone" name="phone" class="form-control" th:value="${user.phone}"></div>
-        <div class="mb-3"><label class="form-label" for="address">Address</label><textarea id="address" name="address" class="form-control" th:text="${user.address}"></textarea></div>
-        <div class="mb-3"><label class="form-label" for="role">Role</label><select id="role" name="role" class="form-select"><option value="CUSTOMER" th:selected="${user.role == 'CUSTOMER'}">CUSTOMER</option><option value="STAFF" th:selected="${user.role == 'STAFF'}">STAFF</option><option value="ADMIN" th:selected="${user.role == 'ADMIN'}">ADMIN</option></select></div>
-        <button class="btn btn-primary" type="submit">Save changes</button>
-        <a class="btn btn-link" th:href="@{/admin/users}">Cancel</a>
+        <div class="mb-3"><label class="form-label" for="phone">Số điện thoại</label><input id="phone" name="phone" class="form-control" th:value="${user.phone}"></div>
+        <div class="mb-3"><label class="form-label" for="address">Địa chỉ</label><textarea id="address" name="address" class="form-control" th:text="${user.address}"></textarea></div>
+        <div class="mb-3"><label class="form-label" for="role">Vai trò</label><select id="role" name="role" class="form-select"><option value="CUSTOMER" th:selected="${user.role == 'CUSTOMER'}">Khách hàng</option><option value="STAFF" th:selected="${user.role == 'STAFF'}">Nhân viên</option><option value="ADMIN" th:selected="${user.role == 'ADMIN'}">Quản trị viên</option></select></div>
+        <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Lưu thay đổi</button>
+        <a class="btn btn-link" th:href="@{/admin/users}">Hủy</a>
     </form>
 </main>
 <div th:replace="~{layout/fragments :: footer}"></div>

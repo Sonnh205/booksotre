@@ -25,6 +25,14 @@ public class UserController {
     @GetMapping("/profile")
     public String profile(Model model) {
         model.addAttribute("user", getCurrentUser());
+        model.addAttribute("editMode", false);
+        return "user/profile";
+    }
+
+    @GetMapping("/profile/edit")
+    public String editProfile(Model model) {
+        model.addAttribute("user", getCurrentUser());
+        model.addAttribute("editMode", true);
         return "user/profile";
     }
 

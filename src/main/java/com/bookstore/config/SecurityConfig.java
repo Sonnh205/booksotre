@@ -9,6 +9,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.expression.WebExpressionAuthorizationManager;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.http.HttpMethod;
 
@@ -59,15 +61,17 @@ public class SecurityConfig {
                 .requestMatchers("/", "/home", "/about", "/contact",
                                 "/category/**", "/search/**").permitAll()
                 .requestMatchers("/books/create", "/books/save", "/books/edit/**",
-                                "/books/update/**", "/books/delete/**").hasAnyRole("ADMIN", "STAFF")
-                .requestMatchers(HttpMethod.GET, "/books", "/books/**").permitAll()
+                                "/books/update/**", "/books/delete/**").hasRole("STAFF")
+                .requestMatchers(HttpMethod.GET, "/books", "/books/**")
+                    .access(new WebExpressionAuthorizationManager("!hasRole('ADMIN')"))
                 .requestMatchers("/auth/login", "/auth/register").permitAll()
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/uploads/**", 
                                 "/webjars/**", "/favicon.ico").permitAll()
                 
                 // ✅ CÁC TRANG CẦN ĐĂNG NHẬP
-                .requestMatchers("/cart/**", "/orders/**", "/borrow/**", 
-                                "/user/**", "/checkout/**").authenticated()
+                .requestMatchers("/cart/**", "/checkout/**").hasRole("CUSTOMER")
+                .requestMatchers("/orders/**", "/borrow/**").hasAnyRole("CUSTOMER", "STAFF", "ADMIN")
+                .requestMatchers("/user/**").hasAnyRole("ADMIN", "STAFF", "CUSTOMER")
                 
                 // ✅ ADMIN DASHBOARD
                 .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -77,7 +81,15 @@ public class SecurityConfig {
             )
             .formLogin(form -> form
                 .loginPage("/auth/login")
-                .defaultSuccessUrl("/", true)
+                .successHandler((request, response, authentication) -> {
+                    if (hasRole(authentication, "ADMIN")) {
+                        response.sendRedirect("/admin/dashboard");
+                    } else if (hasRole(authentication, "STAFF")) {
+                        response.sendRedirect("/staff/dashboard");
+                    } else {
+                        response.sendRedirect("/");
+                    }
+                })
                 .failureUrl("/auth/login?error=true")
                 .permitAll()
             )
@@ -96,5 +108,10 @@ public class SecurityConfig {
             .authenticationProvider(authenticationProvider());
         
         return http.build();
+    }
+
+    private boolean hasRole(Authentication authentication, String role) {
+        return authentication.getAuthorities().stream()
+            .anyMatch(authority -> ("ROLE_" + role).equals(authority.getAuthority()));
     }
 }
